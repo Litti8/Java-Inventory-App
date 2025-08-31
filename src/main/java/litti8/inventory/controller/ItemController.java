@@ -48,4 +48,25 @@ public class ItemController {
             throw new ResourceNotFoundException("Item with id " + id + " not found");
         }
     }
+
+    @PutMapping("/items/{id}")
+    public ResponseEntity<Item> updateItem(
+            @PathVariable int id,
+            @RequestBody Item itemDetails) {
+        Item updatedItem = this.itemService.getItemById(id);
+        if (updatedItem != null) {
+            updatedItem.setName(itemDetails.getName());
+            updatedItem.setDescription(itemDetails.getDescription());
+            updatedItem.setPrice(itemDetails.getPrice());
+            updatedItem.setStock(itemDetails.getStock());
+
+            // Save the updated item
+            this.itemService.saveItem(updatedItem);
+
+            logger.info("Item updated: {}", updatedItem);
+            return ResponseEntity.ok(updatedItem);
+        } else {
+            throw new ResourceNotFoundException("Item with id " + id + " not found");
+        }
+    }
 }
