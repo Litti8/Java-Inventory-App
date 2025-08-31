@@ -1,9 +1,11 @@
 package litti8.inventory.controller;
 
+import litti8.inventory.exception.ResourceNotFoundException;
 import litti8.inventory.model.Item;
 import litti8.inventory.service.ItemService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,5 +36,16 @@ public class ItemController {
     public Item addItem(@RequestBody Item item) {
         logger.info("Adding new item: {}", item);
         return this.itemService.saveItem(item);
+    }
+
+    @GetMapping("/items/{id}")
+    public ResponseEntity<Item> getItemById(@PathVariable int id) {
+        Item item = itemService.getItemById(id);
+        if (item != null) {
+            logger.info("Item found: {}", item);
+            return ResponseEntity.ok(item);
+        } else {
+            throw new ResourceNotFoundException("Item with id " + id + " not found");
+        }
     }
 }
