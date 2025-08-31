@@ -29,8 +29,7 @@ public class ItemController {
     @GetMapping("/items") // http://localhost:8080/inventory-app/items
     public List<Item> getAllItems() {
         List<Item> items = itemService.getAllItems();
-        logger.info("Fetching all items from inventory");
-        items.forEach((item) -> logger.info(item.toString()));
+        logger.info("Fetching all items from inventory. Total items: {}", items.size());
         return items;
     }
 
