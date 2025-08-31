@@ -8,7 +8,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("inventory-app") // Base path for all endpoints in this controller
@@ -68,5 +70,20 @@ public class ItemController {
         } else {
             throw new ResourceNotFoundException("Item with id " + id + " not found");
         }
+    }
+
+    @DeleteMapping("/items/{id}")
+    public ResponseEntity<Map<String, Boolean>> deleteItem(@PathVariable int id) {
+        Item itemToDelete = this.itemService.getItemById(id);
+        if(itemToDelete == null){
+            throw new ResourceNotFoundException("Item with id " + id + " not found");
+        }
+
+        this.itemService.deleteItem(itemToDelete);
+        Map<String, Boolean> response = new HashMap<>();
+        response.put("deleted", Boolean.TRUE);
+        logger.info("Item with id {} deleted", id);
+        return ResponseEntity.ok(response);
+
     }
 }
